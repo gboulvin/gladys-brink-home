@@ -1,20 +1,26 @@
 # Brink Home
 
-Ventilation Brink
+Ventilation Brink: control and monitor your Brink ventilation unit through the Brink Home cloud.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Brink Home** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store. Search for **Brink Home** and click **Install**. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Enter the username and password of your Brink Home account (the one of the Brink Home app or brink-home.com). The refresh interval is 120 seconds by default (60 minimum). Use **Test the connection** to check the account. The integration works through the cloud (www.brink-home.com): internet access is required.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each unit of the account shows up as a device, identified by its serial number. Controls: ventilation level (0 to 3) and mode (automatic, manual, holiday, party, night); setting a level first switches the unit to manual. Sensors, published when the unit reports them: fresh, supply and exhaust air temperature, humidity, CO2, air flows and days since the filter reset. The connection status shows a distinct message for a wrong password.
+
+## Scenes and dashboards
+
+**Triggers:** filter needs replacing, alert raised, gateway offline (fired on the change, never again at restart). **Actions:** set the ventilation level, set the operating mode, refresh the data. **Widget:** _Ventilation status_ shows gateway, level, mode, filter and alerts, with level buttons.
+
+## Limits
+
+The Brink Home API is not documented: it was written from the community Home Assistant integration and has not been tested against a real account yet. Please report any problem.
 
 ## Help
 
