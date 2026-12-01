@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Brink Home integration, created from the Gladys JavaScript template.
+- Brink Home cloud client and one device per ventilation unit: level and mode controls, temperature, humidity, CO2, air flow and filter sensors, and a connection status.
+- Scene triggers `filter_dirty`, `alert_raised` and `gateway_offline`, fired on the change only.
+- Scene actions `set_ventilation_level`, `set_operating_mode` and `refresh_data`.
+- Dashboard widget `ventilation_status`, with level buttons.
+- Manifest texts in English, French, German and Spanish; documentation in the same four languages; a cover image.
+
+### Changed
+
+- The SDK is already at its latest version (`^0.16.1`): nothing to bump.
+
+### Removed
+
+- The template's demo devices, weather provider, scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-brink-home/commits/main
