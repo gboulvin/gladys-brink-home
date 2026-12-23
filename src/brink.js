@@ -16,6 +16,9 @@ export const BASE_URL = 'https://www.brink-home.com';
 const API = `${BASE_URL}/portal/api`;
 const CLIENT_ID = 'brink-home-web';
 const REDIRECT_URI = `${BASE_URL}/signin-callback`;
+// `fetch` alone waits up to 5 minutes for a silent server: every request gives
+// up after this delay.
+export const REQUEST_TIMEOUT_MS = 15_000;
 
 // Numeric ids of the unit parameters (from the community integration).
 export const PARAMS = {
@@ -59,6 +62,7 @@ export function createClient({ fetchImpl = fetch, username, password }) {
     const authorize = await fetchImpl(`${BASE_URL}/connect/authorize?${query}`, {
       method: 'POST',
       redirect: 'manual',
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ username, password }),
     });
@@ -72,6 +76,7 @@ export function createClient({ fetchImpl = fetch, username, password }) {
     }
     const res = await fetchImpl(`${BASE_URL}/connect/token`, {
       method: 'POST',
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
         grant_type: 'authorization_code',
@@ -93,6 +98,7 @@ export function createClient({ fetchImpl = fetch, username, password }) {
     }
     const res = await fetchImpl(`${API}/${path}`, {
       method,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
