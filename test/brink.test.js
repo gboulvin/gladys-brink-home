@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
-import { PARAMS } from '../src/brink.js';
+import { PARAMS, createClient } from '../src/brink.js';
 import { normalizeConfig, hasCredentials } from '../src/config.js';
 import { buildDiscoveredDevices, createPoller } from '../src/devices/index.js';
 import {
@@ -127,4 +127,22 @@ test('testConnection answers in the four languages', async () => {
   const bad = await testConnection(gladys, normalizeConfig({ username: 'a', password: 'b' }));
   assert.ok(bad.de && bad.es);
   assert.equal(getSnapshots().size, 0);
+});
+
+test('every Brink Home request carries a deadline', async () => {
+  const signals = [];
+  const client = createClient({
+    fetchImpl: (url, init = {}) => {
+      signals.push(init.signal);
+      return portal.fetch(url, init);
+    },
+    username: 'me@example.com',
+    password: 'secret',
+  });
+  await client.getValues('42');
+  await client.setValue('42', PARAMS.VENTILATION_LEVEL, 2);
+  assert.equal(signals.length, 4); // authorize, token, read, write
+  for (const signal of signals) {
+    assert.ok(signal instanceof AbortSignal);
+  }
 });
